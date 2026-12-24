@@ -101,31 +101,32 @@ body.presentation-mode .topic-grid{grid-template-columns:repeat(3,minmax(0,1fr))
 @media(max-width:950px){.property-grid,.analytics-grid,.risk-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.journey-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:650px){.property-grid,.analytics-grid,.risk-grid,.journey-grid{grid-template-columns:1fr}.property-card img{height:165px}.presenter-panel{grid-template-columns:1fr;padding:20px}.presenter-panel img{height:180px}.comparison-table th,.comparison-table td{padding:12px}}
 
-/* Opening title screen */
+/* Opening title screen: clear full portrait with title below */
 body{background:#fff}
 .app{display:none}
-.intro-screen{position:fixed;inset:0;z-index:9999;min-height:100svh;background:#fff;color:#171717;display:grid;place-items:center;overflow:hidden;font-family:Outfit,Arial,sans-serif}
-.intro-image{position:absolute;inset:0;background:linear-gradient(90deg,#fffffffa 0%,#ffffffed 43%,#ffffff9c 67%,#ffffff30 100%),url('https://gcdn.picsart.com/picsart-mcp/23b731ea-3fc6-4bfc-b363-94ddbf188ac2.webp') right center/auto 100% no-repeat;transform:scale(1.025);animation:introImageIn 1.2s ease-out both}
-.intro-content{position:relative;z-index:1;width:min(900px,90vw);padding:35px 0;animation:introTextIn .8s .12s both}
-.intro-mark{width:52px;height:52px;border:1px solid #b58a20;border-radius:16px;display:grid;place-items:center;color:#a77b18;font-size:25px;margin-bottom:34px;background:#ffffffb8;box-shadow:0 8px 24px #0000000b}
-.intro-kicker{font-size:11px;letter-spacing:.27em;font-weight:700;color:#967019}
-.intro-content h1{font-size:clamp(48px,8.5vw,104px);line-height:1.02;letter-spacing:-.055em;margin:19px 0 18px;font-weight:600;color:#111}
-.intro-rule{width:78px;height:3px;background:#bd922b;margin:24px 0}
-.intro-content>p{font-size:clamp(16px,2.2vw,22px);letter-spacing:.24em;font-weight:500;margin:0;color:#302d27}
-.intro-start{display:inline-flex;align-items:center;gap:35px;margin-top:48px;padding:17px 23px;border:0;border-radius:3px;background:#171717;color:#fff;font-size:11px;font-weight:700;letter-spacing:.17em;box-shadow:0 12px 28px #0002;transition:background .2s,transform .2s}
-.intro-start span{font-size:19px;line-height:10px;color:#e4c36e}
-.intro-start:hover{background:#8d6919;transform:translateY(-3px)}
-.intro-foot{margin-top:58px;font-size:9px;letter-spacing:.2em;color:#6c675d}
-.intro-corner{position:absolute;right:5vw;bottom:5vh;border-right:2px solid #b58a20;padding-right:13px;text-align:right;font-size:9px;line-height:1.7;letter-spacing:.2em;color:#766c55}
+.intro-screen{position:fixed;inset:0;z-index:9999;min-height:100svh;background:#fff;color:#171717;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;overflow-y:auto;overflow-x:hidden;font-family:Outfit,Arial,sans-serif}
+.intro-image{position:relative;flex:0 0 68svh;width:100%;height:68svh;min-height:320px;background:#f7f5f0;display:flex;align-items:center;justify-content:center;animation:introImageIn .8s ease-out both}
+.intro-image img{display:block;width:100%;height:100%;object-fit:contain;object-position:center center}
+.intro-content{position:relative;z-index:1;width:min(900px,92vw);padding:20px 16px 28px;text-align:center;animation:introTextIn .8s .12s both}
+.intro-mark{display:none}
+.intro-kicker{font-size:10px;letter-spacing:.22em;font-weight:700;color:#967019}
+.intro-content h1{font-size:clamp(32px,5vw,54px);line-height:1.05;letter-spacing:-.035em;margin:8px 0 7px;font-weight:600;color:#111}
+.intro-rule{width:64px;height:2px;background:#bd922b;margin:11px auto}
+.intro-content>p{font-size:clamp(13px,1.8vw,17px);letter-spacing:.2em;font-weight:600;margin:0;color:#302d27}
+.intro-start{display:inline-flex;align-items:center;gap:30px;margin-top:17px;padding:14px 21px;border:0;border-radius:3px;background:#171717;color:#fff;font-size:10px;font-weight:700;letter-spacing:.17em;box-shadow:0 8px 20px #0002;transition:background .2s,transform .2s}
+.intro-start span{font-size:18px;line-height:10px;color:#e4c36e}
+.intro-start:hover{background:#8d6919;transform:translateY(-2px)}
+.intro-foot,.intro-corner{display:none}
 .intro-screen.leaving{animation:introExit .55s ease forwards}
-@keyframes introTextIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
-@keyframes introImageIn{from{transform:scale(1.08);opacity:.65}to{transform:scale(1.025);opacity:1}}
-@keyframes introExit{to{opacity:0;visibility:hidden;transform:scale(1.015)}}
-@media(max-width:600px){.intro-image{background:linear-gradient(180deg,#ffffffed 0%,#ffffffdf 45%,#ffffff88 100%),url('https://gcdn.picsart.com/picsart-mcp/23b731ea-3fc6-4bfc-b363-94ddbf188ac2.webp') center bottom/auto 72% no-repeat}.intro-content{width:84vw}.intro-mark{margin-bottom:27px}.intro-content h1{font-size:clamp(44px,12vw,66px);max-width:340px}.intro-content>p{letter-spacing:.16em;font-size:14px}.intro-start{margin-top:38px}.intro-foot{max-width:260px;line-height:1.8;margin-top:43px}.intro-corner{font-size:8px;bottom:22px}}
+@keyframes introTextIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes introImageIn{from{opacity:.65}to{opacity:1}}
+@keyframes introExit{to{opacity:0;visibility:hidden;transform:scale(1.01)}}
+@media(max-width:600px){.intro-image{height:64svh;flex-basis:64svh;min-height:280px}.intro-content{width:94vw;padding:17px 12px 24px}.intro-content h1{font-size:clamp(30px,9vw,42px);margin:7px 0}.intro-content>p{letter-spacing:.13em;font-size:13px}.intro-start{margin-top:15px}.intro-kicker{font-size:9px}}
+@media(max-height:650px){.intro-image{height:60svh;flex-basis:60svh}.intro-content{padding-top:12px}.intro-start{margin-top:10px}}
 @media(prefers-reduced-motion:reduce){.intro-screen,.intro-image,.intro-content{animation:none!important;transition:none!important}}
 </style></head>
 <body><div class="intro-screen" id="introScreen">
- <div class="intro-image" aria-hidden="true"></div>
+ <div class="intro-image"><img src="https://gcdn.picsart.com/picsart-mcp/23b731ea-3fc6-4bfc-b363-94ddbf188ac2.webp" alt="Khushi Srivastava portrait"></div>
  <div class="intro-content">
   <div class="intro-mark">✦</div>
   <div class="intro-kicker">A PROFESSIONAL PROPERTY EXPERIENCE</div>
@@ -133,9 +134,7 @@ body{background:#fff}
   <div class="intro-rule"></div>
   <p>REAL ESTATE PRESENTATION</p>
   <button class="intro-start" id="startPresentation">START PRESENTATION <span>→</span></button>
-  <div class="intro-foot">PROPERTY KNOWLEDGE · BUSINESS STRATEGY · CUSTOMER EXPERIENCE</div>
  </div>
- <div class="intro-corner">REAL ESTATE<br>EDITION</div>
 </div>
 <div class="app">
 <aside class="sidebar" id="sidebar"><div class="brand"><div class="brand-icon">✦</div><div><b>REAL ESTATE HUB</b><small>LEARN · EXPLAIN · GROW</small></div></div><div class="nav-label">WORKSPACE</div><nav class="nav"><button class="active" data-view="home"><span>⌂</span>Overview</button><button data-view="topics"><span>▦</span>All Learning Topics</button><button data-view="tools"><span>⌗</span>Business Tools</button><button data-section="showcase"><span>⌂</span>Property Showcase</button><button data-section="journey"><span>◎</span>Customer Journey</button><button data-section="analytics"><span>▥</span>Business Analytics</button><button data-section="comparison"><span>⇄</span>Market Comparison</button><button data-section="risk"><span>⚖</span>Risk & Due Diligence</button><button data-section="presenter"><span>✦</span>About the Presenter</button></nav><div class="nav-label">TOPIC CATEGORIES</div><nav class="nav"><button data-filter="basics"><span>◇</span>Real Estate Basics</button><button data-filter="property"><span>⌂</span>Property Sales</button><button data-filter="legal"><span>⚖</span>Legal & Trust</button><button data-filter="growth"><span>↗</span>Business Growth</button><button data-filter="team"><span>♧</span>Team & Operations</button></nav><div class="sidebar-foot">Presented by <b style="color:#f3d16a">Khushi Srivastava</b><br>Interactive learning and client explanation workspace.</div></aside>
