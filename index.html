@@ -342,6 +342,20 @@ img{max-width:100%}
  .topic-photo{height:120px}
  .topic h3{font-size:15px}
 }
+
+/* Mobile module visibility fix: bring the learning library directly below the welcome panel */
+@media(max-width:720px){
+ .content{display:flex!important;flex-direction:column!important}
+ .content>.welcome-compact{order:0!important}
+ .content>#topicsSection{order:1!important;display:block!important;visibility:visible!important;width:100%!important;min-height:1px!important;margin-top:8px!important}
+ .content>.stats{order:2!important}
+ #topicsSection .section-head{display:block!important;margin:18px 0 13px!important}
+ #topicsSection .section-head>p{margin-top:6px!important}
+ #topicGrid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:13px!important;width:100%!important;min-height:1px!important}
+ #topicGrid>.topic{display:flex!important;width:100%!important;min-height:0!important;visibility:visible!important;opacity:1!important}
+ #topicGrid>.topic .topic-photo{display:block!important;width:100%!important;height:clamp(135px,42vw,185px)!important}
+ #topicGrid>.topic h3,#topicGrid>.topic p{display:block!important}
+}
 </style></head>
 <body><div class="intro-screen" id="introScreen">
  <div class="intro-image"><img src="https://gcdn.picsart.com/picsart-mcp/23b731ea-3fc6-4bfc-b363-94ddbf188ac2.webp" alt="Khushi Srivastava portrait"></div>
