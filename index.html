@@ -40,6 +40,33 @@ body{background:radial-gradient(ellipse at 78% 0%,#d4af3720,transparent 35%),#f5
 .calc{background:#faf9f6;border-color:#e4d8b9}.calc strong{color:#8e6813!important}.calc label{color:#69645b}.calc input,.calc select{background:#fff;border-color:#dcd7cc;color:#171717}.calc .output{color:#956e13}
 @media(max-width:720px){.sidebar{background:#fff}.welcome{background:linear-gradient(180deg,#fffffffa 0%,#ffffffed 58%,#ffffff30 100%),url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=80') center/cover no-repeat}.welcome-side{background:linear-gradient(145deg,#171717db,#29251ddb),url('https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=900&q=80') center/cover}}
 
+
+/* Visual upgrade: photography, motion and accessible transitions */
+:root{scroll-behavior:smooth}
+.topic{min-height:270px;padding:0 0 18px;display:flex;flex-direction:column;align-items:stretch;text-align:left}
+.topic-photo{height:112px;width:100%;position:relative;overflow:hidden;background:#eee;border-radius:16px 16px 0 0}
+.topic-photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .65s cubic-bezier(.2,.7,.2,1);filter:saturate(.9)}
+.topic:hover .topic-photo img{transform:scale(1.07)}
+.topic .num,.topic .ico,.topic h3,.topic p{margin-left:18px;margin-right:18px}
+.topic .num{margin-top:14px}
+.topic .ico{display:none}
+.topic h3{margin-top:7px}
+.topic p{padding-right:12px}
+.topic .open{bottom:15px}
+.detail-visual{height:190px;border-radius:16px;overflow:hidden;margin:0 0 22px;position:relative;background:#eee}
+.detail-visual img{width:100%;height:100%;object-fit:cover;display:block}
+.detail-visual:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,#0005)}
+.detail-visual span{position:absolute;z-index:1;bottom:14px;left:16px;color:white;font-size:11px;letter-spacing:.15em;font-weight:700;text-transform:uppercase}
+.reveal{animation:riseIn .55s both}
+@keyframes riseIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.welcome{animation:heroIn .75s both}
+@keyframes heroIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.stat,.quick{transition:transform .25s,box-shadow .25s}
+.stat:hover,.quick:hover{transform:translateY(-3px);box-shadow:0 15px 30px #00000012}
+.topic:focus-visible,.nav button:focus-visible,.tabs button:focus-visible{outline:3px solid #c59a35;outline-offset:3px}
+@media(max-width:720px){.topic{min-height:242px}.topic-photo{height:94px}.topic .num,.topic h3,.topic p{margin-left:13px;margin-right:13px}.detail-visual{height:155px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
 </style></head>
 <body><div class="app">
 <aside class="sidebar" id="sidebar"><div class="brand"><div class="brand-icon">✦</div><div><b>REAL ESTATE HUB</b><small>LEARN · EXPLAIN · GROW</small></div></div><div class="nav-label">WORKSPACE</div><nav class="nav"><button class="active" data-view="home"><span>⌂</span>Overview</button><button data-view="topics"><span>▦</span>All Learning Topics</button><button data-view="tools"><span>⌗</span>Business Tools</button></nav><div class="nav-label">TOPIC CATEGORIES</div><nav class="nav"><button data-filter="basics"><span>◇</span>Real Estate Basics</button><button data-filter="property"><span>⌂</span>Property Sales</button><button data-filter="legal"><span>⚖</span>Legal & Trust</button><button data-filter="growth"><span>↗</span>Business Growth</button><button data-filter="team"><span>♧</span>Team & Operations</button></nav><div class="sidebar-foot">Presented by <b style="color:#f3d16a">Khushi Srivastava</b><br>Interactive learning and client explanation workspace.</div></aside>
@@ -82,5 +109,47 @@ document.getElementById('close').onclick=closeDetail;overlay.onclick=closeDetail
 document.getElementById('search').addEventListener('input',()=>{filter='all';document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));document.querySelector('[data-view="topics"]').classList.add('active');renderTopics()});
 document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x===b));renderTopics();document.getElementById('topicsSection').scrollIntoView({behavior:'smooth'});document.getElementById('sidebar').classList.remove('open')});
 document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x===b));filter='all';renderTopics();(b.dataset.view==='tools'?document.getElementById('toolsSection'):document.getElementById('topicsSection')).scrollIntoView({behavior:'smooth'});document.getElementById('sidebar').classList.remove('open')});
-document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openDetail(+b.dataset.open));document.getElementById('explore').onclick=()=>document.getElementById('topicsSection').scrollIntoView({behavior:'smooth'});document.getElementById('menu').onclick=()=>document.getElementById('sidebar').classList.toggle('open');document.getElementById('print').onclick=()=>window.print();renderTopics();
+document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openDetail(+b.dataset.open));document.getElementById('explore').onclick=()=>document.getElementById('topicsSection').scrollIntoView({behavior:'smooth'});document.getElementById('menu').onclick=()=>document.getElementById('sidebar').classList.toggle('open');document.getElementById('print').onclick=()=>window.print();
+/* Topic photography and motion enhancement */
+const topicImages=[
+'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=82',
+'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=82',
+'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1000&q=82',
+'https://images.unsplash.com/photo-1560518883-ce09059eeaffa?auto=format&fit=crop&w=1000&q=82',
+'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1000&q=82',
+'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1000&q=82',
+'https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1000&q=82',
+'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=82',
+'https://images.unsplash.com/photo-1560518883-ce09059eeaffa?auto=format&fit=crop&w=1000&q=82',
+'https://images.unsplash.com/photo-1460472178825-e5240623afd5?auto=format&fit=crop&w=1000&q=82',
+'https://images.unsplash.com/photo-1560520031-3a4dc4e9de0c?auto=format&fit=crop&w=1000&q=82',
+'https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1000&q=82',
+'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1000&q=82',
+'https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1000&q=82',
+'https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1000&q=82'
+];
+const previousRenderTopics=renderTopics;
+renderTopics=function(){
+ previousRenderTopics();
+ document.querySelectorAll('.topic[data-id]').forEach(card=>{
+  const id=Number(card.dataset.id);
+  if(card.querySelector('.topic-photo'))return;
+  const photo=document.createElement('div');photo.className='topic-photo';
+  const img=document.createElement('img');img.src=topicImages[id]||topicImages[0];img.alt=topics[id].title+' real estate photography';img.loading='lazy';img.decoding='async';
+  photo.appendChild(img);card.prepend(photo);card.classList.add('reveal');
+ });
+};
+const previousRenderTab=renderTab;
+renderTab=function(){
+ previousRenderTab();
+ const body=document.getElementById('detailBody');
+ if(!body.querySelector('.detail-visual')){
+  const visual=document.createElement('div');visual.className='detail-visual';
+  const img=document.createElement('img');img.src=topicImages[active]||topicImages[0];img.alt=topics[active].title;img.loading='lazy';img.decoding='async';
+  const label=document.createElement('span');label.textContent='REAL ESTATE KNOWLEDGE SERIES';
+  visual.append(img,label);body.prepend(visual);
+ }
+};
+
+renderTopics();
 </script></body></html>
