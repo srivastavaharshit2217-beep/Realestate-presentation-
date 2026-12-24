@@ -103,7 +103,7 @@ body.presentation-mode .topic-grid{grid-template-columns:repeat(3,minmax(0,1fr))
 
 /* Full-screen portrait cover with title overlaid on the same image */
 body{background:#080808}
-.app{display:none}
+.app{display:block}
 .intro-screen{position:fixed;inset:0;z-index:9999;width:100%;height:100vh;height:100svh;min-height:100vh;min-height:100svh;background:#080808;color:#fff;display:block;overflow:hidden;font-family:Outfit,Arial,sans-serif}
 .intro-image{position:absolute;inset:0;width:100%;height:100%;min-height:0;display:block;flex:none;background:#080808;animation:introImageIn .8s ease-out both}
 .intro-image img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center 25%}
@@ -392,6 +392,7 @@ img{max-width:100%}
 const introScreen=document.getElementById('introScreen');
 function startPresentation(){
  const app=document.querySelector('.app');
+ if(typeof renderTopics==='function' && document.getElementById('topicGrid') && !document.getElementById('topicGrid').children.length){try{renderTopics();}catch(error){console.error('Module rendering error:',error);}}
  if(!app){console.error('Presentation content is missing.');return;}
  if(!introScreen||!introScreen.isConnected){app.style.setProperty('display','block','important');return;}
  if(introScreen.dataset.started==='true')return;
