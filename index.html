@@ -343,18 +343,18 @@ img{max-width:100%}
  .topic h3{font-size:15px}
 }
 
-/* Mobile module visibility fix: bring the learning library directly below the welcome panel */
+/* Mobile library priority: show the actual module cards immediately after the top bar */
 @media(max-width:720px){
- .content{display:flex!important;flex-direction:column!important}
- .content>.welcome-compact{order:0!important}
- .content>#topicsSection{order:1!important;display:block!important;visibility:visible!important;width:100%!important;min-height:1px!important;margin-top:8px!important}
- .content>.stats{order:2!important}
- #topicsSection .section-head{display:block!important;margin:18px 0 13px!important}
- #topicsSection .section-head>p{margin-top:6px!important}
- #topicGrid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:13px!important;width:100%!important;min-height:1px!important}
- #topicGrid>.topic{display:flex!important;width:100%!important;min-height:0!important;visibility:visible!important;opacity:1!important}
- #topicGrid>.topic .topic-photo{display:block!important;width:100%!important;height:clamp(135px,42vw,185px)!important}
- #topicGrid>.topic h3,#topicGrid>.topic p{display:block!important}
+ #content{display:flex!important;flex-direction:column!important;align-items:stretch!important}
+ #content>#topicsSection{order:0!important;display:block!important;visibility:visible!important;position:relative!important;width:100%!important;height:auto!important;max-height:none!important;min-height:0!important;overflow:visible!important;margin:0 0 22px!important;padding:0!important;flex:0 0 auto!important}
+ #content>.welcome-compact{order:1!important;flex:0 0 auto!important}
+ #content>.stats{order:2!important;flex:0 0 auto!important}
+ #topicsSection .section-head{display:flex!important;flex-direction:column!important;align-items:flex-start!important;margin:8px 0 14px!important}
+ #topicsSection .section-head>p{display:block!important;margin-top:6px!important}
+ #topicGrid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:13px!important;width:100%!important;height:auto!important;max-height:none!important;min-height:1px!important;overflow:visible!important}
+ #topicGrid>.topic{display:flex!important;position:relative!important;width:100%!important;height:auto!important;max-height:none!important;min-height:0!important;visibility:visible!important;opacity:1!important;flex-direction:column!important}
+ #topicGrid>.topic .topic-photo{display:block!important;flex:0 0 auto!important;width:100%!important;height:clamp(135px,42vw,185px)!important}
+ #topicGrid>.topic h3,#topicGrid>.topic p{display:block!important;visibility:visible!important}
 }
 </style></head>
 <body><div class="intro-screen" id="introScreen">
