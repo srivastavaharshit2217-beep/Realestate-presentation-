@@ -284,15 +284,27 @@ body{background:#f5f4f1;color:#171717}
 <script>
 
 const introScreen=document.getElementById('introScreen');
-const startPresentation=()=>{
- if(!introScreen||introScreen.classList.contains('leaving'))return;
- document.querySelector('.app').style.display='block';
+function startPresentation(){
+ const app=document.querySelector('.app');
+ if(!app){console.error('Presentation content is missing.');return;}
+ if(!introScreen||!introScreen.isConnected){app.style.setProperty('display','block','important');return;}
+ if(introScreen.dataset.started==='true')return;
+ introScreen.dataset.started='true';
+ app.style.setProperty('display','block','important');
+ app.removeAttribute('aria-hidden');
  introScreen.classList.add('leaving');
- window.setTimeout(()=>introScreen.remove(),560);
- window.scrollTo({top:0,behavior:'instant'});
-};
-document.getElementById('startPresentation')?.addEventListener('click',startPresentation);
-document.addEventListener('keydown',e=>{if(e.key==='Enter'&&introScreen?.isConnected)startPresentation();});
+ introScreen.style.pointerEvents='none';
+ window.setTimeout(()=>{if(introScreen.isConnected)introScreen.remove();},600);
+ try{window.scrollTo(0,0);}catch(_){document.documentElement.scrollTop=0;document.body.scrollTop=0;}
+}
+const startButton=document.getElementById('startPresentation');
+if(startButton){
+ startButton.type='button';
+ startButton.addEventListener('click',function(event){event.preventDefault();event.stopPropagation();startPresentation();});
+ startButton.addEventListener('touchend',function(event){event.preventDefault();startPresentation();},{passive:false});
+ startButton.setAttribute('aria-label','Start the real estate presentation');
+}
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&introScreen?.isConnected&&document.activeElement!==startButton){e.preventDefault();startPresentation();}});
 
 const topics=[
 {id:0,cat:'basics',icon:'🤝',title:'Welcome & Business Objectives',short:'Build trust, present properties professionally, and grow through digital, physical, and team-led systems.',summary:'Understand what a professional real estate business is trying to achieve.',learn:'A successful real estate business does more than show plots or buildings. It understands the customer\'s requirement, shares verified information, explains the advantages and limitations, and supports the customer through the decision process.',points:['Understand the customer\'s purpose: living, business, rental, or investment.','Present residential and commercial properties with clear facts.','Build a repeatable lead, site-visit, follow-up, and closing process.','Grow through online marketing, local presence, and a trained team.'],example:'A family looking for a home plot needs different information from a shop owner looking for commercial frontage. Start with their purpose, then recommend a relevant property.',pitch:'Our approach is simple: first understand your requirement, then show suitable properties with clear location details, verified documents, transparent pricing, and proper support at every step.',check:['Ask the customer\'s purpose and budget.','Confirm preferred location and plot size.','Share only verified project information.','Schedule a site visit and record follow-up.']},
