@@ -343,28 +343,20 @@ img{max-width:100%}
  .topic h3{font-size:15px}
 }
 
-/* Mobile library priority: show the actual module cards immediately after the top bar */
-@media(max-width:720px){
- #content{display:flex!important;flex-direction:column!important;align-items:stretch!important}
- #content>#topicsSection{order:0!important;display:block!important;visibility:visible!important;position:relative!important;width:100%!important;height:auto!important;max-height:none!important;min-height:0!important;overflow:visible!important;margin:0 0 22px!important;padding:0!important;flex:0 0 auto!important}
- #content>.welcome-compact{order:1!important;flex:0 0 auto!important}
- #content>.stats{order:2!important;flex:0 0 auto!important}
- #topicsSection .section-head{display:flex!important;flex-direction:column!important;align-items:flex-start!important;margin:8px 0 14px!important}
- #topicsSection .section-head>p{display:block!important;margin-top:6px!important}
- #topicGrid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:13px!important;width:100%!important;height:auto!important;max-height:none!important;min-height:1px!important;overflow:visible!important}
- #topicGrid>.topic{display:flex!important;position:relative!important;width:100%!important;height:auto!important;max-height:none!important;min-height:0!important;visibility:visible!important;opacity:1!important;flex-direction:column!important}
- #topicGrid>.topic .topic-photo{display:block!important;flex:0 0 auto!important;width:100%!important;height:clamp(135px,42vw,185px)!important}
- #topicGrid>.topic h3,#topicGrid>.topic p{display:block!important;visibility:visible!important}
-}
-/* Mobile visibility hardening: module library first, with visible photo areas */
+/* Restore original overview flow; all 16 modules stay visible on phones */
 @media(max-width:720px){
  #content{display:block!important}
- #content>#topicsSection{display:block!important;visibility:visible!important;position:relative!important;width:100%!important;height:auto!important;max-height:none!important;overflow:visible!important;margin:0 0 24px!important;padding:0!important}
- #topicGrid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:14px!important;width:100%!important;height:auto!important;max-height:none!important;overflow:visible!important}
- #topicGrid>.topic{display:flex!important;visibility:visible!important;opacity:1!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:hidden!important;flex-direction:column!important}
- #topicGrid>.topic .topic-photo{display:block!important;visibility:visible!important;width:100%!important;height:clamp(145px,44vw,190px)!important;flex:none!important}
- #topicGrid>.topic .topic-photo img{display:block!important;visibility:visible!important;width:100%!important;height:100%!important;min-height:100%!important;object-fit:cover!important}
-}</style></head>
+ #topicsSection{display:block!important;visibility:visible!important;position:relative!important;width:100%!important;height:auto!important;max-height:none!important;overflow:visible!important;margin-top:24px!important}
+ #topicGrid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important;width:100%!important;height:auto!important;max-height:none!important;overflow:visible!important}
+ #topicGrid>.topic{display:flex!important;visibility:visible!important;opacity:1!important;position:relative!important;flex-direction:column!important;min-width:0!important;width:100%!important;height:auto!important;min-height:225px!important;max-height:none!important;padding:0 0 16px!important;overflow:hidden!important}
+ #topicGrid>.topic .topic-photo{display:block!important;visibility:visible!important;width:100%!important;height:clamp(105px,31vw,145px)!important;flex:none!important}
+ #topicGrid>.topic .topic-photo img{display:block!important;visibility:visible!important;width:100%!important;height:100%!important;object-fit:cover!important}
+ #topicGrid>.topic .num{margin:11px 12px 0!important}
+ #topicGrid>.topic h3{display:block!important;margin:6px 12px!important;font-size:14px!important;line-height:1.35!important}
+ #topicGrid>.topic p{display:block!important;margin:0 12px!important;font-size:11px!important;line-height:1.5!important}
+}
+@media(max-width:370px){#topicGrid{grid-template-columns:1fr!important}}
+</style></head>
 <body><div class="intro-screen" id="introScreen">
  <div class="intro-image"><img src="https://gcdn.picsart.com/picsart-mcp/23b731ea-3fc6-4bfc-b363-94ddbf188ac2.webp" alt="Khushi Srivastava portrait"></div>
  <div class="intro-content">
@@ -395,11 +387,7 @@ function startPresentation(){
  if(introScreen.dataset.started==='true')return;
  introScreen.dataset.started='true';
  app.style.setProperty('display','block','important');
- if(window.matchMedia('(max-width:720px)').matches){
-  const library=document.getElementById('topicsSection');
-  const content=document.getElementById('content');
-  if(library&&content&&content.firstElementChild!==library)content.insertBefore(library,content.firstElementChild);
- }
+
  app.removeAttribute('aria-hidden');
  introScreen.classList.add('leaving');
  introScreen.style.pointerEvents='none';
@@ -448,22 +436,23 @@ document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{document.quer
 document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openDetail(+b.dataset.open));document.getElementById('explore').onclick=()=>document.getElementById('topicsSection').scrollIntoView({behavior:'smooth'});document.getElementById('menu').onclick=()=>document.getElementById('sidebar').classList.toggle('open');document.getElementById('print').onclick=()=>window.print();
 /* Topic photography and motion enhancement */
 const topicImages=[
-'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=82',
-'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=82',
-'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1000&q=82',
-'https://images.unsplash.com/photo-1560518883-ce09059eeaffa?auto=format&fit=crop&w=1000&q=82',
-'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1000&q=82',
-'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1000&q=82',
-'https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1000&q=82',
-'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=82',
-'https://images.unsplash.com/photo-1560518883-ce09059eeaffa?auto=format&fit=crop&w=1000&q=82',
-'https://images.unsplash.com/photo-1460472178825-e5240623afd5?auto=format&fit=crop&w=1000&q=82',
-'https://images.unsplash.com/photo-1560520031-3a4dc4e9de0c?auto=format&fit=crop&w=1000&q=82',
-'https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1000&q=82',
-'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1000&q=82',
-'https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1000&q=82',
-'https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1000&q=82'
-];
+ 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=85',
+ 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=85',
+ 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1000&q=85',
+ 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1000&q=85',
+ 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1000&q=85',
+ 'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1000&q=85',
+ 'https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1000&q=85',
+ 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=85',
+ 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1000&q=85',
+ 'https://images.unsplash.com/photo-1460472178825-e5240623afd5?auto=format&fit=crop&w=1000&q=85',
+ 'https://images.unsplash.com/photo-1560520031-3a4dc4e9de0c?auto=format&fit=crop&w=1000&q=85',
+ 'https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1000&q=85',
+ 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1000&q=85',
+ 'https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1000&q=85',
+ 'https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1000&q=85',
+ 'https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1000&q=85'
+ ];
 /* Module photos are rendered directly with each card. */
 const previousRenderTab=renderTab;
 renderTab=function(){
