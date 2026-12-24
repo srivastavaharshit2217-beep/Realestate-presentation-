@@ -192,6 +192,54 @@ body{color:#171717;font-size:16px;line-height:1.65}
  .comparison-table th,.comparison-table td{font-size:13px;line-height:1.65}
  .presenter-panel p{font-size:14px}
 }
+
+/* Light interior workspace + subtle glass surfaces (opening cover intentionally excluded) */
+:root{--bg:#f5f4f1;--panel:rgba(255,255,255,.78);--panel2:rgba(255,255,255,.9);--gold:#b88922;--gold2:#d2a33a;--white:#171717;--muted:#625f59;--line:rgba(184,137,34,.2);--sidebar:258px}
+body{background:#f5f4f1;color:#171717}
+.app{background:radial-gradient(ellipse at 70% 0%,rgba(212,175,55,.11),transparent 38%),linear-gradient(135deg,#faf9f6,#f0efeb);color:#171717}
+.sidebar{background:rgba(255,255,255,.76);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);border-right:1px solid rgba(255,255,255,.9);box-shadow:8px 0 30px rgba(30,25,15,.045)}
+.brand{border-bottom-color:rgba(30,25,15,.09)}
+.brand b{color:#191919}.brand small{color:#77716a}
+.nav-label{color:#8b7444}
+.nav button{color:#45413a}
+.nav button span:first-child{color:#a87916}
+.nav button:hover,.nav button.active{background:rgba(212,165,63,.14);border-color:rgba(184,137,34,.24);color:#171717}
+.sidebar-foot{border-top-color:rgba(30,25,15,.09);color:#6d675f}
+.main{background:transparent}
+.topbar{background:rgba(250,249,246,.78);backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%);border-bottom:1px solid rgba(255,255,255,.9);box-shadow:0 5px 22px rgba(30,25,15,.035)}
+.top-title{color:#292722}.top-title small{color:#77716a}
+.content{color:#171717}
+.content p{color:#48443d}
+.content h1,.content h2,.content h3,.content h4{color:#171717}
+.welcome,.stats,.topic,.quick,.property-card,.journey-grid article,.analytics-grid article,.risk-grid article,.info-banner,.presenter-panel,.comparison-wrap,.calc,.info-box{background:rgba(255,255,255,.76);border:1px solid rgba(255,255,255,.94);box-shadow:0 10px 32px rgba(40,32,18,.055);backdrop-filter:blur(14px) saturate(135%);-webkit-backdrop-filter:blur(14px) saturate(135%)}
+.welcome{border-color:rgba(184,137,34,.16)}
+.welcome-side{background:rgba(250,247,239,.82);border:1px solid rgba(184,137,34,.17)}
+.stat{background:rgba(255,255,255,.74);border:1px solid rgba(255,255,255,.95);box-shadow:0 8px 25px rgba(40,32,18,.04)}
+.stat b{color:#a87916}
+.topic{color:#171717;overflow:hidden}
+.topic:hover{background:rgba(255,255,255,.94);border-color:rgba(184,137,34,.4);box-shadow:0 14px 34px rgba(40,32,18,.1);transform:translateY(-3px)}
+.topic .num{color:#916a17}.topic h3{color:#171717}.topic p{color:#4d4942}
+.topic .open{color:#a87916}
+.detail{background:rgba(250,249,246,.97);color:#171717;box-shadow:0 24px 80px rgba(0,0,0,.22)}
+.detail-head{background:rgba(255,255,255,.88);border-bottom:1px solid rgba(30,25,15,.1)}
+.detail-head h2{color:#171717}.detail-head p{color:#555047}
+.detail-body{background:rgba(250,249,246,.9);color:#25231f}
+.detail-body h3{color:#8b6517}.detail-body p,.detail-body li{color:#393630}
+.detail-body .info-box{background:rgba(255,255,255,.78);border:1px solid rgba(184,137,34,.18)}
+.detail-body .pitch{color:#302b20!important}
+.tabs{background:rgba(255,255,255,.75)}
+.tabs button{color:#5b554b}.tabs button.active{color:#8b6517;border-color:#b88922}
+.ghost-btn{color:#292722;background:rgba(255,255,255,.72);border:1px solid rgba(30,25,15,.12)}
+.search{color:#24211d;background:rgba(255,255,255,.86);border:1px solid rgba(30,25,15,.13)}
+.search::placeholder{color:#77716a}
+.calc{background:rgba(255,255,255,.84)}
+.calc label{color:#4b463e}.calc input,.calc select{background:#fff;color:#171717;border:1px solid #d8d1c4}
+.calc .output{color:#946b15}
+.detail-visual{border-radius:16px;overflow:hidden}
+.detail-visual span{background:rgba(255,255,255,.88);color:#5f4712}
+.overlay{background:rgba(22,20,17,.48);backdrop-filter:blur(5px)}
+@media(max-width:720px){.sidebar{background:rgba(250,249,246,.96)}.topbar{background:rgba(250,249,246,.92)}}
+
 </style></head>
 <body><div class="intro-screen" id="introScreen">
  <div class="intro-image"><img src="https://gcdn.picsart.com/picsart-mcp/23b731ea-3fc6-4bfc-b363-94ddbf188ac2.webp" alt="Khushi Srivastava portrait"></div>
@@ -205,71 +253,12 @@ body{color:#171717;font-size:16px;line-height:1.65}
  </div>
 </div>
 <div class="app">
-<aside class="sidebar" id="sidebar"><div class="brand"><div class="brand-icon">✦</div><div><b>REAL ESTATE HUB</b><small>LEARN · EXPLAIN · GROW</small></div></div><div class="nav-label">WORKSPACE</div><nav class="nav"><button class="active" data-view="home"><span>⌂</span>Overview</button><button data-view="topics"><span>▦</span>All Learning Topics</button><button data-view="tools"><span>⌗</span>Business Tools</button><button data-section="showcase"><span>⌂</span>Property Showcase</button><button data-section="journey"><span>◎</span>Customer Journey</button><button data-section="analytics"><span>▥</span>Business Analytics</button><button data-section="comparison"><span>⇄</span>Market Comparison</button><button data-section="risk"><span>⚖</span>Risk & Due Diligence</button><button data-section="presenter"><span>✦</span>About the Presenter</button></nav><div class="nav-label">TOPIC CATEGORIES</div><nav class="nav"><button data-filter="basics"><span>◇</span>Real Estate Basics</button><button data-filter="property"><span>⌂</span>Property Sales</button><button data-filter="legal"><span>⚖</span>Legal & Trust</button><button data-filter="growth"><span>↗</span>Business Growth</button><button data-filter="team"><span>♧</span>Team & Operations</button></nav><div class="sidebar-foot">Presented by <b style="color:#f3d16a">Khushi Srivastava</b><br>Interactive learning and client explanation workspace.</div></aside>
+<aside class="sidebar" id="sidebar"><div class="brand"><div class="brand-icon">✦</div><div><b>REAL ESTATE PRESENTATION</b><small>15 COMPLETE LEARNING MODULES</small></div></div><div class="nav-label">WORKSPACE</div><nav class="nav"><button class="active" data-view="home"><span>⌂</span>Overview</button><button data-view="topics"><span>▦</span>15 Learning Modules</button></nav><div class="sidebar-foot">Presented by <b style="color:#f3d16a">Khushi Srivastava</b><br>All learning content is organized into 15 complete modules.</div></aside>
 <main class="main"><header class="topbar"><div style="display:flex;align-items:center;gap:10px"><button class="ghost-btn mobile-menu" id="menu">☰</button><div class="top-title">REAL ESTATE BUSINESS <small>KNOWLEDGE & PRESENTATION HUB</small></div></div><div class="top-actions"><input class="search" id="search" placeholder="Search any topic..."><button class="ghost-btn" id="print">⎙</button></div></header>
 <div class="content" id="content">
-<section class="welcome"><div><div class="eyebrow">WELCOME TO YOUR KNOWLEDGE HUB</div><h1>Understand Property.<br><em>Explain with Confidence.</em></h1><p>An interactive real estate workspace designed to help you learn every concept, explore practical examples, and explain property details clearly to your teacher, team, or customers. Select any topic to open its complete guide.</p><button class="gold-btn" id="explore">Explore Learning Topics →</button></div><div class="welcome-side"><div class="eyebrow">PRESENTED BY</div><strong>Khushi Srivastava</strong><p>Real Estate & Business Strategy<br>Property Knowledge · Client Communication · Business Growth</p></div></section>
+<section class="welcome"><div><div class="eyebrow">WELCOME TO YOUR KNOWLEDGE HUB</div><h1>Understand Property.<br><em>Explain with Confidence.</em></h1><p>A complete real estate learning and presentation guide. All concepts, practical examples, calculators, customer communication, marketing, legal checks and team workflows are organized into these 15 modules.</p><button class="gold-btn" id="explore">Explore Learning Topics →</button></div><div class="welcome-side"><div class="eyebrow">PRESENTED BY</div><strong>Khushi Srivastava</strong><p>Real Estate & Business Strategy<br>Property Knowledge · Client Communication · Business Growth</p></div></section>
 <div class="stats"><div class="stat"><b>15</b><span>Detailed Learning Modules</span></div><div class="stat"><b>05</b><span>Knowledge Categories</span></div><div class="stat"><b>03</b><span>Interactive Business Tools</span></div><div class="stat"><b>360°</b><span>Practical Business View</span></div></div>
-<section id="topicsSection"><div class="section-head"><div><div class="eyebrow">LEARN STEP BY STEP</div><h2 id="topicHeading">Explore All Topics</h2></div><p>Tap any card to open its complete explanation</p></div><div class="topic-grid" id="topicGrid"></div></section>
-<section id="toolsSection"><div class="section-head"><div><div class="eyebrow">PRACTICAL CALCULATORS</div><h2>Business Tools</h2></div><p>Use these while explaining to a client</p></div><div class="quick-grid"><article class="quick"><h3>Land Unit Converter</h3><p>Convert square feet into square yards and understand common UP land units.</p><button data-open="2">Open Converter →</button></article><article class="quick"><h3>ROI Projection</h3><p>Calculate an illustrative future value using a rate and annual growth assumption.</p><button data-open="9">Open ROI Tool →</button></article><article class="quick"><h3>Property Cost Estimator</h3><p>Estimate total plot value, booking amount, and remaining balance.</p><button data-open="10">Open Cost Estimator →</button></article></div></section>
-
-<section id="showcaseSection" class="added-section">
- <div class="section-head"><div><div class="eyebrow">EXPLORE PROPERTY TYPES</div><h2>Property Showcase</h2></div><p>Illustrative categories — not live listings</p></div>
- <div class="property-grid">
-  <button class="property-card" data-topic="5"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=82" alt="Modern residential home" loading="lazy"><span class="property-tag">RESIDENTIAL</span><div><h3>Residential Properties</h3><p>Homes, apartments and residential plots. Explore use, location, access and buyer suitability.</p><b>Explore details ↗</b></div></button>
-  <button class="property-card" data-topic="6"><img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=82" alt="Commercial office building" loading="lazy"><span class="property-tag">COMMERCIAL</span><div><h3>Commercial Properties</h3><p>Retail, office and commercial plot considerations, permissions and business access.</p><b>Explore details ↗</b></div></button>
-  <button class="property-card" data-topic="4"><img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=82" alt="Open land and plotted development" loading="lazy"><span class="property-tag">LAND & PLOTS</span><div><h3>Land & Plotted Development</h3><p>Understand plot area, layout, road access, land use and local measurement units.</p><b>Explore details ↗</b></div></button>
- </div>
- <p class="section-note">Important: Replace these illustrative visuals with verified project photos, approved layouts, current availability and documented prices before presenting them as actual properties.</p>
-</section>
-<section id="journeySection" class="added-section">
- <div class="section-head"><div><div class="eyebrow">FROM FIRST ENQUIRY TO AFTER-SALES</div><h2>Customer Journey</h2></div><p>A clear, transparent service process</p></div>
- <div class="journey-grid">
-  <article><span>01</span><h3>Enquiry</h3><p>Understand the customer's purpose, preferred location, budget range and contact preference.</p></article>
-  <article><span>02</span><h3>Qualification</h3><p>Confirm requirements, explain suitable property types and record the next action.</p></article>
-  <article><span>03</span><h3>Property Shortlist</h3><p>Share verified photos, location, area, price breakup, approvals and availability.</p></article>
-  <article><span>04</span><h3>Site Visit</h3><p>Arrange a visit, show boundaries and access, and answer questions without pressure.</p></article>
-  <article><span>05</span><h3>Due Diligence</h3><p>Allow independent legal and financial checks before any commitment or payment.</p></article>
-  <article><span>06</span><h3>Booking & Support</h3><p>Document terms, receipts, milestones and after-sales responsibilities clearly.</p></article>
- </div>
-</section>
-<section id="analyticsSection" class="added-section">
- <div class="section-head"><div><div class="eyebrow">MEASURE WHAT MATTERS</div><h2>Business Analytics Framework</h2></div><p>Use actual CRM and finance data to populate these indicators</p></div>
- <div class="analytics-grid">
-  <article><span>LEAD GENERATION</span><h3>Enquiries by source</h3><p>Track organic, referral, property portal, social media and paid campaign enquiries.</p><div class="metric-line"><i style="width:82%"></i></div><small>Illustrative visual only — no live data connected</small></article>
-  <article><span>SALES PIPELINE</span><h3>Lead-to-visit conversion</h3><p>Measure qualified leads, booked visits, completed visits and follow-up status.</p><div class="metric-line"><i style="width:64%"></i></div><small>Illustrative visual only — no live data connected</small></article>
-  <article><span>CUSTOMER EXPERIENCE</span><h3>Response & service quality</h3><p>Monitor first-response time, pending follow-ups, feedback and resolution time.</p><div class="metric-line"><i style="width:91%"></i></div><small>Illustrative visual only — no live data connected</small></article>
- </div>
- <div class="info-banner"><b>Professional reporting rule</b><p>Do not present sample bars or placeholder values as company performance. Connect verified CRM and accounting records before publishing actual sales, revenue or conversion figures.</p></div>
-</section>
-<section id="comparisonSection" class="added-section">
- <div class="section-head"><div><div class="eyebrow">CHOOSE BASED ON CUSTOMER NEED</div><h2>Residential vs Commercial</h2></div><p>Compare suitability, not just returns</p></div>
- <div class="comparison-wrap"><table class="comparison-table"><thead><tr><th>Factor</th><th>Residential</th><th>Commercial</th></tr></thead><tbody>
- <tr><td>Typical purpose</td><td>Living, family use or residential rental</td><td>Business use, office, retail or commercial rental</td></tr>
- <tr><td>Key location checks</td><td>Connectivity, neighbourhood, services and safety</td><td>Visibility, access, footfall, parking and business catchment</td></tr>
- <tr><td>Legal checks</td><td>Title, land use, approved plan and applicable permissions</td><td>Title, permitted commercial use, building and trade permissions</td></tr>
- <tr><td>Income considerations</td><td>Rental demand, vacancy, maintenance and tenant profile</td><td>Tenant demand, lease terms, vacancy and operating costs</td></tr>
- <tr><td>Risk considerations</td><td>Liquidity, location, construction and ongoing costs</td><td>Business cycles, tenant concentration, vacancy and higher setup costs</td></tr>
- </tbody></table></div>
- <p class="section-note">Actual suitability depends on the specific property, local rules, budget, financing and the customer's objectives.</p>
-</section>
-<section id="riskSection" class="added-section">
- <div class="section-head"><div><div class="eyebrow">TRANSPARENCY BUILDS TRUST</div><h2>Risk & Due Diligence</h2></div><p>Never skip independent verification</p></div>
- <div class="risk-grid">
-  <article><b>Ownership & title</b><p>Review the title chain, seller authority, encumbrances, disputes and original documents with an independent property lawyer.</p></article>
-  <article><b>Land use & approvals</b><p>Confirm permitted use, sanctioned layout/building plans, access rights, NOCs and applicable project registrations.</p></article>
-  <article><b>Site & measurement</b><p>Verify boundaries, dimensions, road access, possession status and local land measurement standards.</p></article>
-  <article><b>Financial exposure</b><p>Calculate stamp duty, registration, taxes, maintenance, loan costs, holding costs and possible resale expenses.</p></article>
-  <article><b>Marketing claims</b><p>Verify amenities, possession dates, infrastructure claims, availability and prices before publishing or promising them.</p></article>
-  <article><b>Customer protection</b><p>Provide written terms, receipts, cancellation/refund conditions and time for independent advice.</p></article>
- </div>
- <div class="info-banner"><b>Important legal note</b><p>Property law and RERA applicability depend on the state, project and transaction. This presentation is educational, not legal or investment advice. Obtain independent professional verification.</p></div>
-</section>
-<section id="presenterSection" class="added-section presenter-panel">
- <div><div class="eyebrow">YOUR PRESENTER</div><h2>Khushi Srivastava</h2><p>Real Estate Presentation</p><p>Focused on property knowledge, customer communication, transparent processes and practical business growth.</p><button class="gold-btn" id="presentationMode">Enter Presentation Mode ↗</button></div>
- <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1000&q=82" alt="Modern real estate architecture" loading="lazy">
-</section>
-
+<section id="topicsSection"><div class="section-head"><div><div class="eyebrow">LEARN STEP BY STEP</div><h2 id="topicHeading">Explore 15 Learning Modules</h2></div><p>Open any module for its complete guide, client explanation and checklist</p></div><div class="topic-grid" id="topicGrid"></div></section>
 </div></main></div>
 <div class="detail-overlay" id="overlay"></div><aside class="detail" id="detail"><div class="detail-head"><div><div class="eyebrow" id="detailEyebrow">LEARNING MODULE</div><h2 id="detailTitle"></h2><p id="detailSummary"></p></div><button class="close" id="close">×</button></div><div class="tabs" id="tabs"><button class="active" data-tab="learn">Learn</button><button data-tab="explain">Explain to Client</button><button data-tab="checklist">Checklist</button></div><div class="detail-body" id="detailBody"></div></aside>
 <script>
@@ -303,7 +292,7 @@ const topics=[
 {id:14,cat:'team',icon:'📅',title:'Daily Workflow & Performance',short:'Create disciplined routines for lead follow-up, site visits, training, reviews, and rewards.',summary:'Turn individual effort into a consistent business operating system.',learn:'A daily workflow prevents missed leads and unclear ownership. Teams should plan each day, follow up at agreed times, update customer records, and review outcomes. Rewards should be transparent and based on documented policies.',points:['Morning: team huddle, lead allocation, and visit plan.','Daytime: calls, customer meetings, and site visits.','Evening: follow-ups, CRM updates, and next actions.','Weekly: training, pipeline review, customer feedback, and performance coaching.'],example:'Every new enquiry gets an owner, a next-action date, and a status. At the end of the day, the manager checks overdue follow-ups and upcoming visits.',pitch:'We follow a clear process so your enquiry is not lost. Our team records your requirements, schedules the next step, and keeps you informed throughout the process.',check:['Set daily lead response targets.','Keep CRM records updated.','Review pending follow-ups every day.','Run weekly training and process reviews.']}
 ];
 const grid=document.getElementById('topicGrid'),detail=document.getElementById('detail'),overlay=document.getElementById('overlay');let active=0,tab='learn',filter='all';
-function renderTopics(){let q=document.getElementById('search').value.toLowerCase();let arr=topics.filter(t=>(filter==='all'||t.cat===filter)&&(!q||(t.title+' '+t.short+' '+t.learn).toLowerCase().includes(q)));grid.innerHTML=arr.map(t=>'<button class="topic" data-id="'+t.id+'"><div class="num">MODULE '+String(t.id+1).padStart(2,'0')+'</div><div class="ico">'+t.icon+'</div><h3>'+t.title+'</h3><p>'+t.short+'</p><span class="open">↗</span></button>').join('');document.getElementById('topicHeading').textContent=filter==='all'?'Explore All Topics':({basics:'Real Estate Basics',property:'Property Sales',legal:'Legal & Trust',growth:'Business Growth',team:'Team & Operations'}[filter]||'Explore Topics');}
+function renderTopics(){let q=document.getElementById('search').value.toLowerCase();let arr=topics.filter(t=>(filter==='all'||t.cat===filter)&&(!q||(t.title+' '+t.short+' '+t.learn).toLowerCase().includes(q)));grid.innerHTML=arr.map(t=>'<button class="topic" data-id="'+t.id+'"><div class="num">MODULE '+String(t.id+1).padStart(2,'0')+'</div><div class="ico">'+t.icon+'</div><h3>'+t.title+'</h3><p>'+t.short+'</p><span class="open">↗</span></button>').join('');document.getElementById('topicHeading').textContent=filter==='all'?'Explore 15 Learning Modules':({basics:'Real Estate Basics',property:'Property Sales',legal:'Legal & Trust',growth:'Business Growth',team:'Team & Operations'}[filter]||'Explore Topics');}
 function openDetail(id){active=id;tab='learn';const t=topics[id];document.getElementById('detailEyebrow').textContent='MODULE '+String(id+1).padStart(2,'0')+' · '+t.cat.toUpperCase();document.getElementById('detailTitle').textContent=t.title;document.getElementById('detailSummary').textContent=t.summary;document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));renderTab();detail.classList.add('open');overlay.classList.add('open');document.body.style.overflow='hidden'}
 function renderTab(){let t=topics[active],body='';if(tab==='learn'){body='<h3>Concept Explained</h3><p>'+t.learn+'</p><h3>Key Points to Understand</h3><ul>'+t.points.map(x=>'<li>'+x+'</li>').join('')+'</ul><div class="info-box"><strong>PRACTICAL EXAMPLE</strong><p>'+t.example+'</p></div>'+(t.tool?toolMarkup(t.tool):'')}else if(tab==='explain'){body='<div class="info-box"><strong>HOW TO EXPLAIN THIS TO A CUSTOMER</strong><p class="pitch">“'+t.pitch+'”</p></div><h3>Helpful Conversation Tips</h3><ul><li>Use simple words and explain one point at a time.</li><li>Show documents, maps, calculations, or site details wherever possible.</li><li>Ask whether the customer wants any point explained again.</li><li>Never guarantee legal status, returns, facilities, or loan approval without verified evidence.</li></ul><button class="ghost-btn" id="copyPitch">Copy Client Explanation</button>'}else{body='<h3>Before You Present</h3><ul>'+t.check.map(x=>'<li>'+x+'</li>').join('')+'</ul><div class="info-box"><strong>PROFESSIONAL REMINDER</strong><p>Be accurate, transparent, and prepared to show the source of every important claim. If you do not know an answer, confirm it instead of guessing.</p></div>'}document.getElementById('detailBody').innerHTML=body;const cp=document.getElementById('copyPitch');if(cp)cp.onclick=()=>navigator.clipboard?.writeText(t.pitch)}
 function toolMarkup(kind){if(kind==='land')return '<div class="calc"><strong style="color:var(--gold2)">Land Area Converter</strong><label>Area in square feet</label><input id="landInput" type="number" min="0" value="1000"><div class="output" id="landOutput">111.11 sq. yd.</div><p>Formula: square feet ÷ 9 = square yards. Local Bigha/Biswa units must be verified for the district.</p></div>';if(kind==='roi')return '<div class="calc"><strong style="color:var(--gold2)">Illustrative ROI Projection</strong><label>Current rate per sq. ft. (₹)</label><input id="roiRate" type="number" value="2000" min="0"><label>Assumed annual growth (%)</label><input id="roiGrowth" type="number" value="6" step=".5"><label>Period</label><select id="roiYears"><option value="3">3 years</option><option value="5" selected>5 years</option></select><div class="output" id="roiOutput">₹2,676 / sq. ft.</div><p>Mathematical illustration only, not a forecast or guarantee.</p></div>';return '<div class="calc"><strong style="color:var(--gold2)">Property Cost Estimator</strong><label>Plot area (sq. ft.)</label><input id="costArea" type="number" value="1000" min="0"><label>Rate per sq. ft. (₹)</label><input id="costRate" type="number" value="2000" min="0"><label>Booking amount (%)</label><input id="costToken" type="number" value="10" min="0" max="100"><div class="output" id="costOutput">Total: ₹20,00,000</div><p id="costBalance">Booking: ₹2,00,000 · Remaining: ₹18,00,000</p><p>Excludes applicable taxes, stamp duty, registration, and other charges.</p></div>'}
@@ -314,7 +303,7 @@ document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{tab=b.datase
 document.getElementById('close').onclick=closeDetail;overlay.onclick=closeDetail;document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDetail()});
 document.getElementById('search').addEventListener('input',()=>{filter='all';document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));document.querySelector('[data-view="topics"]').classList.add('active');renderTopics()});
 document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x===b));renderTopics();document.getElementById('topicsSection').scrollIntoView({behavior:'smooth'});document.getElementById('sidebar').classList.remove('open')});
-document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x===b));filter='all';renderTopics();(b.dataset.view==='tools'?document.getElementById('toolsSection'):document.getElementById('topicsSection')).scrollIntoView({behavior:'smooth'});document.getElementById('sidebar').classList.remove('open')});
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x===b));filter='all';renderTopics();document.getElementById('topicsSection').scrollIntoView({behavior:'smooth'});document.getElementById('sidebar').classList.remove('open')});
 document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openDetail(+b.dataset.open));document.getElementById('explore').onclick=()=>document.getElementById('topicsSection').scrollIntoView({behavior:'smooth'});document.getElementById('menu').onclick=()=>document.getElementById('sidebar').classList.toggle('open');document.getElementById('print').onclick=()=>window.print();
 /* Topic photography and motion enhancement */
 const topicImages=[
