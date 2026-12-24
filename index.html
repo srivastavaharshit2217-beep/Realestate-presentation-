@@ -101,28 +101,29 @@ body.presentation-mode .topic-grid{grid-template-columns:repeat(3,minmax(0,1fr))
 @media(max-width:950px){.property-grid,.analytics-grid,.risk-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.journey-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:650px){.property-grid,.analytics-grid,.risk-grid,.journey-grid{grid-template-columns:1fr}.property-card img{height:165px}.presenter-panel{grid-template-columns:1fr;padding:20px}.presenter-panel img{height:180px}.comparison-table th,.comparison-table td{padding:12px}}
 
-/* Opening title screen: clear full portrait with title below */
-body{background:#fff}
+/* Full-screen portrait cover with title overlaid on the same image */
+body{background:#080808}
 .app{display:none}
-.intro-screen{position:fixed;inset:0;z-index:9999;min-height:100svh;background:#fff;color:#171717;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;overflow-y:auto;overflow-x:hidden;font-family:Outfit,Arial,sans-serif}
-.intro-image{position:relative;flex:0 0 68svh;width:100%;height:68svh;min-height:320px;background:#f7f5f0;display:flex;align-items:center;justify-content:center;animation:introImageIn .8s ease-out both}
-.intro-image img{display:block;width:100%;height:100%;object-fit:contain;object-position:center center}
-.intro-content{position:relative;z-index:1;width:min(900px,92vw);padding:20px 16px 28px;text-align:center;animation:introTextIn .8s .12s both}
+.intro-screen{position:fixed;inset:0;z-index:9999;width:100%;height:100vh;height:100svh;min-height:100vh;min-height:100svh;background:#080808;color:#fff;display:block;overflow:hidden;font-family:Outfit,Arial,sans-serif}
+.intro-image{position:absolute;inset:0;width:100%;height:100%;min-height:0;display:block;flex:none;background:#080808;animation:introImageIn .8s ease-out both}
+.intro-image img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center 25%}
+.intro-screen:after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,#00000008 20%,#00000012 42%,#000000a8 76%,#000000e8 100%)}
+.intro-content{position:absolute;z-index:2;left:0;right:0;bottom:clamp(28px,7vh,76px);width:min(900px,92vw);margin:0 auto;padding:24px 16px 0;text-align:center;color:#fff;animation:introTextIn .8s .12s both;text-shadow:0 2px 18px #0009}
 .intro-mark{display:none}
-.intro-kicker{font-size:10px;letter-spacing:.22em;font-weight:700;color:#967019}
-.intro-content h1{font-size:clamp(32px,5vw,54px);line-height:1.05;letter-spacing:-.035em;margin:8px 0 7px;font-weight:600;color:#111}
-.intro-rule{width:64px;height:2px;background:#bd922b;margin:11px auto}
-.intro-content>p{font-size:clamp(13px,1.8vw,17px);letter-spacing:.2em;font-weight:600;margin:0;color:#302d27}
-.intro-start{display:inline-flex;align-items:center;gap:30px;margin-top:17px;padding:14px 21px;border:0;border-radius:3px;background:#171717;color:#fff;font-size:10px;font-weight:700;letter-spacing:.17em;box-shadow:0 8px 20px #0002;transition:background .2s,transform .2s}
-.intro-start span{font-size:18px;line-height:10px;color:#e4c36e}
-.intro-start:hover{background:#8d6919;transform:translateY(-2px)}
+.intro-kicker{font-size:10px;letter-spacing:.22em;font-weight:700;color:#f2d88b}
+.intro-content h1{font-size:clamp(34px,5.5vw,60px);line-height:1.05;letter-spacing:-.035em;margin:9px 0 8px;font-weight:600;color:#fff}
+.intro-rule{width:64px;height:2px;background:#e3c36e;margin:12px auto}
+.intro-content>p{font-size:clamp(13px,1.8vw,17px);letter-spacing:.2em;font-weight:700;margin:0;color:#fff}
+.intro-start{display:inline-flex;align-items:center;gap:30px;margin-top:20px;padding:14px 22px;border:0;border-radius:4px;background:#fff;color:#171717;font-size:10px;font-weight:800;letter-spacing:.17em;box-shadow:0 8px 24px #0005;transition:background .2s,transform .2s;text-shadow:none}
+.intro-start span{font-size:18px;line-height:10px;color:#9b741b}
+.intro-start:hover{background:#f1d98e;transform:translateY(-2px)}
 .intro-foot,.intro-corner{display:none}
 .intro-screen.leaving{animation:introExit .55s ease forwards}
 @keyframes introTextIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
 @keyframes introImageIn{from{opacity:.65}to{opacity:1}}
 @keyframes introExit{to{opacity:0;visibility:hidden;transform:scale(1.01)}}
-@media(max-width:600px){.intro-image{height:64svh;flex-basis:64svh;min-height:280px}.intro-content{width:94vw;padding:17px 12px 24px}.intro-content h1{font-size:clamp(30px,9vw,42px);margin:7px 0}.intro-content>p{letter-spacing:.13em;font-size:13px}.intro-start{margin-top:15px}.intro-kicker{font-size:9px}}
-@media(max-height:650px){.intro-image{height:60svh;flex-basis:60svh}.intro-content{padding-top:12px}.intro-start{margin-top:10px}}
+@media(max-width:600px){.intro-image img{object-position:center 22%}.intro-content{width:94vw;bottom:clamp(25px,6vh,54px);padding:18px 12px 0}.intro-content h1{font-size:clamp(31px,9vw,44px);margin:8px 0}.intro-content>p{letter-spacing:.13em;font-size:13px}.intro-start{margin-top:17px}.intro-kicker{font-size:9px}}
+@media(max-height:650px){.intro-content{bottom:18px;padding-top:10px}.intro-content h1{font-size:clamp(28px,4.5vw,42px)}.intro-start{margin-top:12px}}
 @media(prefers-reduced-motion:reduce){.intro-screen,.intro-image,.intro-content{animation:none!important;transition:none!important}}
 </style></head>
 <body><div class="intro-screen" id="introScreen">
