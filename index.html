@@ -402,7 +402,8 @@ function startPresentation(){
  introScreen.classList.add('leaving');
  introScreen.style.pointerEvents='none';
  window.setTimeout(()=>{if(introScreen.isConnected)introScreen.remove();},600);
- try{window.scrollTo(0,0);}catch(_){document.documentElement.scrollTop=0;document.body.scrollTop=0;}\n window.setTimeout(()=>{const section=document.getElementById('topicsSection');if(section)section.scrollIntoView({behavior:'smooth',block:'start'});},650);
+ try{window.scrollTo(0,0);}catch(_){document.documentElement.scrollTop=0;document.body.scrollTop=0;}
+ window.setTimeout(()=>{const section=document.getElementById('topicsSection');if(section)section.scrollIntoView({behavior:'smooth',block:'start'});},650);
 }
 const startButton=document.getElementById('startPresentation');
 if(startButton){
