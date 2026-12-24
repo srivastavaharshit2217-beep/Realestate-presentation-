@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0b0b0d"><meta name="description" content="रियल एस्टेट मास्टर प्रेजेंटेशन एवं बिजनेस ग्रोथ प्लान">
-<title>Real Estate Master Presentation | Harshit Srivastava</title>
+<title>Khushi Srivastava | Realestate Presentation</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -12,14 +12,55 @@
 @media(max-width:800px){body{overflow:hidden}.topbar{height:62px;padding:0 13px}.brand{font-size:13px}.brand-mark{width:33px;height:33px}.brand small{font-size:8px}.progress{top:61px}.stage{padding:82px 16px 83px}.hero{grid-template-columns:1fr;gap:25px;align-content:center}.hero h1{font-size:clamp(34px,9vw,55px)}.presenter{padding:20px}.avatar{width:48px;height:48px;border-radius:15px;margin-bottom:12px}.presenter .rule{margin:13px 0}.grid,.grid.four{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.grid.two,.split{grid-template-columns:1fr;gap:12px}.card{padding:16px;border-radius:15px}.card h3{font-size:14px}.card p,.card li{font-size:12px}.slide-head{margin-bottom:18px}.slide-head h2{font-size:27px}.slide-no{font-size:10px}.lead{font-size:13px}.steps{grid-template-columns:repeat(2,1fr)}.footer-nav{height:68px;padding:0 12px}.nav-btn{min-width:92px;padding:9px;font-size:12px}.counter{min-width:75px;font-size:10px}.counter b{font-size:12px}.icon-btn{padding:8px 10px}.dots{display:none}.contact{grid-template-columns:1fr}.contact .card{padding:12px}.bar-chart{height:190px}.metric{font-size:28px}}
 @media(max-width:420px){.grid,.grid.four{grid-template-columns:1fr}.top-actions{gap:5px}.counter{min-width:65px}.brand{gap:7px}.brand-mark{width:30px;height:30px}.steps{grid-template-columns:1fr 1fr}}
 @media print{body{overflow:visible;background:#fff;color:#111}.topbar,.progress,.footer-nav,.drawer,.drawer-backdrop,.no-print{display:none!important}.stage{height:auto;padding:0;display:block}.slide,.slide[hidden]{display:block!important;max-height:none;overflow:visible;page-break-after:always;animation:none;padding:24px;background:#0b0b0d;color:#fff;min-height:95vh}.card{break-inside:avoid}.hero{min-height:90vh}.data-table{min-width:0}}
+
+.cover-page{position:fixed;inset:0;z-index:60;min-height:100svh;overflow:hidden;background:radial-gradient(ellipse at 50% 58%,#7d572d40,transparent 48%),linear-gradient(180deg,#09090bf2 0%,#0b0b0dcc 35%,#09090bf5 100%),linear-gradient(90deg,#100e0c,#272019 48%,#09090b);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:110px 22px 55px}
+.cover-page[hidden]{display:none}
+.cover-nav{position:absolute;top:0;left:0;right:0;height:76px;padding:0 clamp(18px,5vw,68px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff16;background:#08080888;backdrop-filter:blur(12px);z-index:3}
+.cover-logo{font:700 24px Georgia,serif;color:#f2c84b;letter-spacing:.02em}.cover-links{display:flex;gap:clamp(12px,2.2vw,32px);align-items:center}.cover-links a{color:#e6e0d5;text-decoration:none;font-size:13px;transition:.2s}.cover-links a:hover{color:#f3c64b}
+.cover-skyline{position:absolute;inset:75px 0 0;opacity:.54;pointer-events:none;overflow:hidden;background:linear-gradient(180deg,transparent 0%,#0a0909a8 75%,#09090b 100%)}
+.cover-tower{position:absolute;bottom:0;width:22%;height:76%;border:1px solid #d2a84638;background:linear-gradient(90deg,#171411d9,#55432d77 48%,#100f10e8);box-shadow:0 0 65px #d4a43a18,inset 0 0 45px #d6ad4820;transform:perspective(700px) rotateY(-7deg)}
+.cover-tower:before{content:"";position:absolute;inset:8% 9%;background:repeating-linear-gradient(90deg,transparent 0 15px,#c7a35b36 16px 18px,transparent 19px 31px),repeating-linear-gradient(0deg,transparent 0 26px,#d8b76b28 27px 29px);opacity:.9}
+.cover-tower.t1{left:8%;height:62%;width:19%}.cover-tower.t2{left:28%;height:87%;width:23%;transform:perspective(700px) rotateY(5deg)}.cover-tower.t3{right:24%;height:77%;width:20%}.cover-tower.t4{right:4%;height:66%;width:20%;transform:perspective(700px) rotateY(-5deg)}
+.cover-glow{position:absolute;width:min(850px,90vw);height:460px;border-radius:50%;background:#bd84251c;filter:blur(70px);top:22%;pointer-events:none}
+.cover-content{position:relative;z-index:2;max-width:1100px;margin:auto}
+.cover-kicker{display:inline-flex;align-items:center;gap:9px;border:1px solid #d4af3755;border-radius:99px;padding:10px 18px;background:#8d671d24;color:#f2cd63;font-size:13px;margin-bottom:28px}
+.cover-content h1{font:700 clamp(42px,7vw,88px)/1.13 Georgia,'Noto Serif Devanagari',serif;letter-spacing:-.035em;margin:0 auto 18px;max-width:1050px;text-shadow:0 5px 30px #000}
+.cover-content h1 span{display:block;color:#f1c34a}
+.cover-subtitle{font:600 clamp(22px,3vw,34px) Outfit,'Noto Sans Devanagari',sans-serif;color:#fff;margin:0 0 34px;letter-spacing:.025em}
+.cover-cta{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+.cover-start{border:0;border-radius:10px;padding:16px 30px;background:linear-gradient(120deg,#c08b18,#f4cc4d);color:#1a1305;font-weight:800;font-size:16px;box-shadow:0 8px 34px #d4af3745;transition:.25s}
+.cover-start:hover{transform:translateY(-3px);box-shadow:0 12px 42px #d4af3770}
+.cover-caption{margin-top:38px;color:#c4b9a4;font-size:12px;letter-spacing:.16em;text-transform:uppercase}
+.cover-stats{position:absolute;z-index:2;bottom:42px;left:5%;right:5%;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:1100px;margin:auto}
+.cover-stat strong{display:block;font:700 clamp(22px,3vw,36px) Georgia,serif;color:#edc34e}.cover-stat span{display:block;color:#d0c8ba;font-size:12px;margin-top:4px}
+@media(max-width:760px){.cover-nav{height:62px;padding:0 17px}.cover-logo{font-size:19px}.cover-links{gap:0}.cover-links a{display:none}.cover-links a:first-child{display:inline}.cover-page{padding:85px 18px 150px}.cover-skyline{inset:62px 0 0}.cover-tower{width:32%}.cover-tower.t1{left:-5%}.cover-tower.t2{left:22%;width:30%}.cover-tower.t3{right:18%;width:28%}.cover-tower.t4{right:-10%}.cover-content h1{font-size:clamp(38px,10vw,58px)}.cover-subtitle{font-size:22px}.cover-stats{bottom:18px;left:12px;right:12px;grid-template-columns:repeat(2,1fr);gap:12px}.cover-stat strong{font-size:22px}.cover-stat span{font-size:10px}}
+
 </style>
 </head>
 <body>
-<header class="topbar">
+<section class="cover-page" id="coverPage">
+ <nav class="cover-nav">
+  <div class="cover-logo">✦ Estates</div>
+  <div class="cover-links">
+   <a href="#home" data-go="0">Home</a><a href="#about" data-go="1">About</a><a href="#projects" data-go="2">Projects</a><a href="#why" data-go="4">Why Us</a><a href="#amenities" data-go="6">Amenities</a><a href="#gallery" data-go="12">Gallery</a><a href="#location" data-go="5">Location</a><a href="#testimonials" data-go="15">Testimonials</a>
+  </div>
+ </nav>
+ <div class="cover-skyline"><div class="cover-tower t1"></div><div class="cover-tower t2"></div><div class="cover-tower t3"></div><div class="cover-tower t4"></div></div><div class="cover-glow"></div>
+ <div class="cover-content">
+  <div class="cover-kicker">⌖ &nbsp; प्रीमियम रियल एस्टेट प्रेजेंटेशन</div>
+  <h1>Khushi <span>Srivastava</span></h1>
+  <p class="cover-subtitle">Realestate Presentation</p>
+  <div class="cover-cta"><button class="cover-start" id="enterPresentation">प्रेजेंटेशन देखें&nbsp; →</button></div>
+  <div class="cover-caption">Property · Trust · Growth</div>
+ </div>
+ <div class="cover-stats"><div class="cover-stat"><strong>01</strong><span>विश्वास और पारदर्शिता</span></div><div class="cover-stat"><strong>15</strong><span>प्रोफेशनल स्लाइड्स</span></div><div class="cover-stat"><strong>360°</strong><span>बिजनेस ग्रोथ प्लान</span></div><div class="cover-stat"><strong>∞</strong><span>नए अवसर</span></div></div>
+</section>
+
+<header class="topbar" hidden>
  <div class="brand"><div class="brand-mark">✦</div><div>REAL ESTATE <small>MASTER PRESENTATION</small></div></div>
  <div class="top-actions"><button class="icon-btn" id="overview" aria-label="सभी स्लाइड देखें">☷ <span class="mobile-only">सूची</span></button><div class="counter" id="counter">परिचय</div><button class="icon-btn" id="fullscreen" aria-label="फुलस्क्रीन">⛶</button></div>
-</header><div class="progress"><span id="progress"></span></div>
-<main class="stage" id="stage">
+</header><div class="progress" hidden><span id="progress"></span></div>
+<main class="stage" id="stage" hidden>
 <section class="slide hero" data-title="मेरा परिचय">
  <div class="hero-orb"></div><div>
   <div class="eyebrow">STRATEGY · TRUST · GROWTH</div>
@@ -143,14 +184,16 @@
  <p class="note">सभी रेट, सुविधाएँ, कानूनी स्थिति और प्रोजेक्ट विवरण वास्तविक दस्तावेज़ों से सत्यापित करके ही क्लाइंट के साथ साझा करें।</p>
 </section>
 </main>
-<footer class="footer-nav"><button class="nav-btn" id="prev">← पिछली स्लाइड</button><div class="dots" id="dots"></div><button class="nav-btn primary" id="next">अगली स्लाइड →</button></footer>
+<footer class="footer-nav" hidden><button class="nav-btn" id="prev">← पिछली स्लाइड</button><div class="dots" id="dots"></div><button class="nav-btn primary" id="next">अगली स्लाइड →</button></footer>
 <div class="drawer-backdrop" id="backdrop"></div><aside class="drawer" id="drawer"><div class="drawer-head"><div><div class="eyebrow">PRESENTATION INDEX</div><h3 style="margin:8px 0 0">सभी स्लाइड</h3></div><button class="icon-btn" id="closeDrawer">✕</button></div><div class="slide-list" id="slideList"></div></aside>
 <script>
 const slides=[...document.querySelectorAll('.slide')],counter=document.getElementById('counter'),progress=document.getElementById('progress'),dots=document.getElementById('dots'),list=document.getElementById('slideList');let current=0;
 slides.forEach((s,i)=>{if(i>0){let d=document.createElement('span');if(i===1)d.className='active';dots.append(d)}let b=document.createElement('button');b.className='slide-link';b.innerHTML='<b>'+String(i===0?'✦':i).padStart(2,'0')+'</b><span>'+s.dataset.title+'</span>';b.onclick=()=>go(i);list.append(b)});
 function go(n){current=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,i)=>{s.hidden=i!==current;if(i===current){s.style.animation='none';void s.offsetWidth;s.style.animation=''}});let slideNo=current===0?'परिचय':('स्लाइड '+current+' / 15');counter.innerHTML=current===0?slideNo:'<b>'+current+'</b> / 15';progress.style.width=(current/15*100)+'%';[...dots.children].forEach((d,i)=>d.classList.toggle('active',i===current-1));[...list.children].forEach((b,i)=>b.classList.toggle('active',i===current));document.getElementById('prev').disabled=current===0;document.getElementById('prev').style.opacity=current===0?'.35':'1';document.getElementById('next').textContent=current===15?'फिर से शुरू ↺':'अगली स्लाइड →';document.getElementById('stage').scrollTop=0}
 function next(){go(current===15?0:current+1)}function prev(){go(current-1)}
-document.getElementById('start').onclick=()=>go(1);document.getElementById('next').onclick=next;document.getElementById('prev').onclick=prev;
+document.getElementById('start').onclick=()=>go(1);
+document.getElementById('enterPresentation').onclick=()=>{document.getElementById('coverPage').hidden=true;document.querySelector('.topbar').hidden=false;document.querySelector('.progress').hidden=false;document.getElementById('stage').hidden=false;document.querySelector('.footer-nav').hidden=false;go(0)};
+document.querySelectorAll('.cover-links a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();document.getElementById('enterPresentation').click();go(Number(a.dataset.go)||0)}));document.getElementById('next').onclick=next;document.getElementById('prev').onclick=prev;
 document.getElementById('overview').onclick=()=>drawer(true);document.getElementById('closeDrawer').onclick=()=>drawer(false);document.getElementById('backdrop').onclick=()=>drawer(false);
 function drawer(open){document.getElementById('drawer').classList.toggle('open',open);document.getElementById('backdrop').classList.toggle('open',open)}
 list.addEventListener('click',e=>{if(e.target.closest('button'))drawer(false)});
